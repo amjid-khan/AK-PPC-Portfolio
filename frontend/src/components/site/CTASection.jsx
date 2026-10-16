@@ -4,8 +4,8 @@ import { ArrowRight } from "lucide-react";
 export function CTASection({
   title = "Ready to Grow Your Business?",
   subtitle = "Let's talk about your goals and build a smarter Google Ads strategy for your brand.",
-  primaryLabel = "Book a Strategy Call",
-  primaryTo = "/contact",
+  primaryLabel = "Let's Work Together",
+  primaryTo = "https://wa.me/923119091924",
 }) {
   return (
     <section className="relative px-5 sm:px-6 lg:px-8 py-20">
@@ -34,16 +34,18 @@ export function CTASection({
               {/* Button */}
               <div className="mt-8 flex items-center justify-center">
 
-                {/* Primary Button */}
-                <Link
-                  to={primaryTo}
-                  className="group relative overflow-hidden inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 font-semibold text-primary-foreground transition-colors duration-500 shadow-none before:absolute before:inset-y-0 before:left-0 before:w-0 before:bg-accent before:transition-all before:duration-500 hover:before:w-full"
+                <a
+                  href={primaryTo}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group relative isolate inline-flex items-center gap-2 overflow-hidden rounded-xl border border-primary/60 bg-background/60 px-6 py-3 font-semibold text-primary transition-all duration-300 hover:border-primary"
                 >
-                  <span className="relative z-10 flex items-center gap-2">
+                  <span className="absolute inset-y-0 left-0 w-0 rounded-xl bg-gradient-to-r from-primary to-accent transition-all duration-300 ease-out group-hover:w-full" />
+                  <span className="relative z-10 flex items-center gap-2 group-hover:text-primary-foreground">
                     {primaryLabel}
                     <ArrowRight className="h-4 w-4" />
                   </span>
-                </Link>
+                </a>
 
               </div>
             </div>

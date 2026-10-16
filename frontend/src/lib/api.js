@@ -6,7 +6,7 @@ const baseURL = configuredBaseURL
   ? configuredBaseURL.replace(/\/+$/, "")
   : import.meta.env.DEV
     ? "http://localhost:5000/api"
-    : "/api";
+    : "https://google-ads-portfolio-bknd.vercel.app/api";
 
 export const api = axios.create({
   baseURL,

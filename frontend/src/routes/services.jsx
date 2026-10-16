@@ -185,12 +185,17 @@ function ServicesPage() {
                 </div>
 
                 <div className="mt-6">
-                  <Link
-                    to="/contact"
-                    className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-primary to-accent px-5 py-2.5 font-semibold text-primary-foreground transition-transform hover:scale-[1.02]"
+                  <a
+                    href="https://wa.me/923119091924"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group relative isolate inline-flex items-center gap-2 overflow-hidden rounded-xl border border-primary/60 bg-background/60 px-5 py-2.5 font-semibold text-primary transition-all duration-300 hover:border-primary"
                   >
-                    Get Started <ArrowRight className="h-4 w-4" />
-                  </Link>
+                    <span className="absolute inset-y-0 left-0 w-0 rounded-xl bg-gradient-to-r from-primary to-accent transition-all duration-300 ease-out group-hover:w-full" />
+                    <span className="relative z-10 flex items-center gap-2 group-hover:text-primary-foreground">
+                      Get Started <ArrowRight className="h-4 w-4" />
+                    </span>
+                  </a>
                 </div>
               </div>
 

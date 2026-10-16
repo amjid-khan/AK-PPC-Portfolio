@@ -311,17 +311,23 @@ function HomePage() {
               <div className="mt-8 flex flex-col sm:flex-row items-start gap-3">
                 <Link
                   to="/case-studies"
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-primary to-accent px-6 py-3 font-semibold text-primary-foreground glow-primary hover:scale-[1.02] transition-transform"
+                  className="group relative isolate inline-flex items-center gap-2 overflow-hidden rounded-xl border border-primary/60 bg-background/60 px-6 py-3 font-semibold text-primary transition-all duration-300 hover:border-primary"
                 >
-                  See Case Study <ArrowRight className="h-4 w-4" />
+                  <span className="absolute inset-y-0 left-0 w-0 rounded-xl bg-gradient-to-r from-primary to-accent transition-all duration-300 ease-out group-hover:w-full" />
+                  <span className="relative z-10 flex items-center gap-2 group-hover:text-primary-foreground">
+                    See Case Study <ArrowRight className="h-4 w-4" />
+                  </span>
                 </Link>
 
-                <Link
-                  to="/contact"
-                  className="inline-flex items-center gap-2 rounded-xl glass px-6 py-3 font-semibold text-foreground hover:bg-secondary/70 transition-colors"
+                <a
+                  href="https://wa.me/923119091924"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group relative isolate inline-flex items-center justify-center overflow-hidden rounded-xl border border-primary/60 bg-background/60 px-6 py-3 font-semibold text-primary transition-all duration-300 hover:border-primary hover:bg-primary/5"
                 >
-                  Book a Call
-                </Link>
+                  <span className="absolute inset-y-0 left-0 w-0 rounded-xl bg-gradient-to-r from-primary to-accent transition-all duration-300 ease-out group-hover:w-full" />
+                  <span className="relative z-10 group-hover:text-primary-foreground">Hire Me</span>
+                </a>
               </div>
 
               <div className="mt-8 flex flex-wrap items-center gap-3">

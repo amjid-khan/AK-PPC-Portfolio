@@ -110,9 +110,12 @@ function ContactPage() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary to-accent px-6 py-3.5 font-semibold text-primary-foreground glow-primary hover:scale-[1.01] transition-transform disabled:cursor-not-allowed disabled:opacity-70"
+                    className="group relative isolate inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl border border-primary/60 bg-background/60 px-6 py-3.5 font-semibold text-primary transition-all duration-300 hover:border-primary disabled:cursor-not-allowed disabled:opacity-70"
                   >
-                    <Send className="h-4 w-4" /> {loading ? "Sending..." : "Let's Talk"}
+                    <span className="absolute inset-y-0 left-0 w-0 rounded-xl bg-gradient-to-r from-primary to-accent transition-all duration-300 ease-out group-hover:w-full" />
+                    <span className="relative z-10 inline-flex items-center justify-center gap-2 group-hover:text-primary-foreground">
+                      <Send className="h-4 w-4" /> {loading ? "Sending..." : "Let's Talk"}
+                    </span>
                   </button>
                 </div>
               </form>
@@ -121,7 +124,9 @@ function ContactPage() {
           <div className="space-y-4">
             <a
               href="https://wa.me/923119091924"
-              className="flex items-center gap-4 rounded-2xl p-5 ring-glow"
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-4 rounded-2xl p-5 ring-glow transition-colors duration-200 hover:border-primary/30 hover:bg-primary/5"
               style={{ background: "linear-gradient(135deg, rgba(37,211,102,0.18), rgba(18,140,126,0.1))", border: "1px solid rgba(37,211,102,0.35)" }}
             >
               <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl text-white" style={{ background: "linear-gradient(135deg,#25D366,#128C7E)" }}>
@@ -133,7 +138,10 @@ function ContactPage() {
               </div>
             </a>
 
-            <a href="mailto:amjidkurmywal170@gmail.com" className="flex items-center gap-4 rounded-2xl glass p-5 ring-glow">
+            <a
+              href="mailto:amjidkurmywal170@gmail.com"
+              className="flex items-center gap-4 rounded-2xl glass p-5 ring-glow transition-colors duration-200 hover:border-primary/40 hover:bg-primary/5"
+            >
               <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-accent">
                 <Mail className="h-5 w-5 text-primary-foreground" />
               </span>
