@@ -3,7 +3,7 @@ export function PageHero({ eyebrow, title, subtitle, children }) {
     <section className="relative overflow-hidden pt-32 pb-16 md:pt-40 md:pb-20">
       <div className="absolute inset-0 grid-bg pointer-events-none" />
       <div className="absolute -top-24 left-1/2 -translate-x-1/2 h-[420px] w-[420px] rounded-full bg-primary/25 blur-3xl animate-orb" />
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 text-center">
+      <div className="relative mx-auto max-w-7xl px-2 sm:px-6 lg:px-8 text-center">
         {eyebrow && (
           <span className="inline-flex items-center rounded-full glass px-3 py-1 text-[11px] font-medium uppercase tracking-[0.2em] text-primary-glow">
             {eyebrow}

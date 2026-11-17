@@ -20,7 +20,7 @@ function ThankYouPage() {
   const isContact = type === "contact";
 
   return (
-    <section className="px-5 py-20 sm:px-6 lg:px-8">
+    <section className="px-2 py-20 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-4xl overflow-hidden rounded-[2rem] border border-border/60 bg-background/80 shadow-[0_20px_80px_rgba(168,85,247,0.12)] backdrop-blur-sm">
         <div className="relative overflow-hidden px-6 py-10 md:px-14 md:py-14">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(168,85,247,0.18),_transparent_40%),radial-gradient(circle_at_bottom_right,_rgba(34,211,238,0.15),_transparent_35%)]" />

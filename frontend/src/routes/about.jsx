@@ -23,7 +23,7 @@ export const Route = createFileRoute("/about")({
       {
         name: "description",
         content:
-          "5+ years managing Rs 50M+ in Google Ads spend across 100+ campaigns. Data-first, ROI-focused, no long-term lock-in.",
+          "1+ years managing 45+ Google Ads campaigns and generating Rs 5M+ in revenue. Data-first, ROI-focused, no long-term lock-in.",
       },
       { property: "og:title", content: "About Amjid Kurmywal" },
       {
@@ -64,8 +64,8 @@ const differentiators = [
 ];
 
 const highlights = [
-  "100+ campaigns managed across diverse niches",
-  "Rs 50M+ in ad spend optimized",
+  "45+ campaigns managed across diverse niches",
+  "Rs 5M+ in revenue generated",
   "Clients in eCommerce, SaaS, and local services",
   "Weekly reporting with full account transparency",
   "Conversion tracking setup with GA4 & GTM",
@@ -81,7 +81,7 @@ function AboutPage() {
         <div className="absolute top-20 right-10 h-80 w-80 rounded-full bg-primary/25 blur-3xl animate-orb" />
         <div className="absolute bottom-0 left-0 h-64 w-64 rounded-full bg-accent/20 blur-3xl animate-orb" />
 
-        <div className="relative mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center">
+        <div className="relative mx-auto max-w-7xl px-2 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center">
           {/* Portrait */}
           <div className="relative">
             <div className="absolute -inset-4 rounded-3xl bg-gradient-to-br from-primary/40 to-accent/40 blur-2xl opacity-50" />
@@ -113,8 +113,8 @@ function AboutPage() {
             </h1>
             <p className="mt-5 text-muted-foreground leading-relaxed">
               I help ambitious eCommerce, local, and SaaS brands turn ad spend
-              into predictable revenue. Over the last 5+ years, I've managed
-              100+ campaigns and Rs 50M+ in budget — across niches from fashion
+              into predictable revenue. Over the last 1+ years, I've managed
+              45+ campaigns and Rs 5M+ in revenue — across niches from fashion
               to fintech.
             </p>
             <p className="mt-3 text-muted-foreground leading-relaxed">
@@ -134,11 +134,11 @@ function AboutPage() {
               ))}
             </ul>
 
-            <div className="mt-7 flex flex-wrap gap-3">
-              <span className="inline-flex items-center gap-2 rounded-full glass px-3 py-1.5 text-sm">
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <span className="inline-flex w-full items-center gap-2 rounded-full glass px-3 py-1.5 text-sm sm:w-auto">
                 <BadgeCheck className="h-4 w-4 text-primary-glow" /> Google Ads Certified
               </span>
-              <span className="inline-flex items-center gap-2 rounded-full glass px-3 py-1.5 text-sm">
+              <span className="inline-flex w-full items-center gap-2 rounded-full glass px-3 py-1.5 text-sm sm:w-auto">
                 <ShieldCheck className="h-4 w-4 text-primary-glow" /> GA4 + GTM Expert
               </span>
             </div>
@@ -147,7 +147,7 @@ function AboutPage() {
       </section>
 
       {/* STORY */}
-      <section className="px-5 sm:px-6 lg:px-8 py-16">
+      <section className="px-2 sm:px-6 lg:px-8 py-16">
         <div className="mx-auto max-w-7xl rounded-3xl glass p-8 md:p-12 grid md:grid-cols-2 gap-10 items-start">
           <div>
             <span className="text-[11px] uppercase tracking-[0.2em] text-primary-glow">My story</span>
@@ -174,12 +174,12 @@ function AboutPage() {
       </section>
 
       {/* STATS */}
-      <section className="px-5 sm:px-6 lg:px-8 py-12">
+      <section className="px-2 sm:px-6 lg:px-8 py-12">
         <div className="mx-auto max-w-7xl grid grid-cols-1 md:grid-cols-3 gap-5">
           {[
-            { v: 5, s: "+", l: "Years experience", sub: "Full-time PPC focus" },
-            { v: 100, s: "+", l: "Campaigns managed", sub: "Search, Shopping, PMax, YouTube" },
-            { v: 50, p: "Rs ", s: "M+", l: "Ad spend managed", sub: "Across 20+ industries" },
+            { v: 1, s: "+", l: "Years experience", sub: "Full-time PPC focus" },
+            { v: 45, s: "+", l: "Campaigns managed", sub: "Search, Shopping, PMax, YouTube" },
+            { v: 5, p: "Rs ", s: "M+", l: "Revenue generated", sub: "Across 20+ industries" },
           ].map((c) => (
             <div key={c.l} className="rounded-2xl border border-border/50 bg-background/30 backdrop-blur-sm p-7 text-center">
               <div className="text-4xl font-bold gradient-text">
@@ -193,7 +193,7 @@ function AboutPage() {
       </section>
 
       {/* TOOLS */}
-      <section className="px-5 sm:px-6 lg:px-8 py-16">
+      <section className="px-2 sm:px-6 lg:px-8 py-16">
         <SectionHeader eyebrow="Stack" title="Tools & platforms I use daily" />
         <div className="mt-10 mx-auto max-w-7xl grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
           {tools.map((t) => (
@@ -211,7 +211,7 @@ function AboutPage() {
       </section>
 
       {/* DIFFERENTIATORS */}
-      <section className="px-5 sm:px-6 lg:px-8 py-16">
+      <section className="px-2 sm:px-6 lg:px-8 py-16">
         <SectionHeader eyebrow="Why me" title="What makes me different" />
         <div className="mt-10 mx-auto max-w-7xl grid sm:grid-cols-2 gap-5">
           {differentiators.map((d, i) => (
@@ -232,7 +232,7 @@ function AboutPage() {
       </section>
 
       {/* MISSION */}
-      <section className="px-5 sm:px-6 lg:px-8 py-16">
+      <section className="px-2 sm:px-6 lg:px-8 py-16">
         <div className="mx-auto max-w-7xl rounded-3xl glass-strong p-8 md:p-12 text-center relative overflow-hidden">
           <div className="absolute -top-10 left-1/2 -translate-x-1/2 h-40 w-40 rounded-full bg-primary/20 blur-3xl" />
           <div className="relative">

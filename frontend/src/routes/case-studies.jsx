@@ -1,12 +1,8 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, TrendingUp, CheckCircle2 } from "lucide-react";
+import { createFileRoute } from "@tanstack/react-router";
+import { ArrowRight, TrendingUp } from "lucide-react";
 import { PageHero } from "@/components/site/PageHero";
 import { CTASection } from "@/components/site/CTASection";
-
-// Replace with real images when ready:
-// import bloomImg from "@/assets/bloom-results.png";
-// import fitfuelImg from "@/assets/fitfuel-results.png";
-// import quickfixImg from "@/assets/quickfix-results.png";
+import roofingImage from "@/assets/roofing.png";
 
 export const Route = createFileRoute("/case-studies")({
   head: () => ({
@@ -15,12 +11,12 @@ export const Route = createFileRoute("/case-studies")({
       {
         name: "description",
         content:
-          "Real campaign case studies: ROAS, CTR, CPA and revenue results across eCommerce, SaaS and local businesses.",
+          "A real roofing lead generation campaign with Google Ads spend, phone call, lead form, and cost-per-call results.",
       },
       { property: "og:title", content: "Google Ads Case Studies" },
       {
         property: "og:description",
-        content: "Before vs after performance from real client campaigns.",
+        content: "Google Ads roofing campaign results from Sep 15 to Oct 19, 2026.",
       },
     ],
   }),
@@ -29,64 +25,19 @@ export const Route = createFileRoute("/case-studies")({
 
 const cases = [
   {
-    industry: "eCommerce · Apparel",
-    client: "Bloom Boutique",
-    image: "https://i.pinimg.com/736x/0c/d5/e7/0cd5e76f3f5e6d005100e5a2602b1a66.jpg",
-    problem: "Wasted spend on broad keywords, no conversion tracking, declining ROAS for 3 quarters.",
-    strategy: "Account restructure, server-side conversion tracking, PMax with curated assets, audience layering.",
-    execution: [
-      "Rebuilt account into themed ad groups",
-      "Launched PMax with 3 asset groups",
-      "Added remarketing & RLSA",
-    ],
+    industry: "Local · Roofing In USA",
+    client: "Roofing Lead Generation",
+    image: roofingImage,
+    reportingPeriod: "Sep 15 – Oct 19, 2026",
+    summary:
+      "Generated 67 phone calls and 11 lead form submissions on $2,948.41 in ad spend. The account averaged $3.24 CPC and $44.01 per phone call.",
     metrics: [
-      { label: "ROAS", value: "5.6x" },
-      { label: "CTR", value: "5.0%" },
-      { label: "CPA", value: "Rs 410" },
-      { label: "Revenue", value: "+312%" },
+      { label: "Ad spend", value: "$2,948.41" },
+      { label: "Phone calls", value: "67" },
+      { label: "Lead forms", value: "11" },
+      { label: "Avg. CPC", value: "$3.24" },
+      { label: "Cost per call", value: "$44.01" },
     ],
-    before: { ROAS: "1.2x", Revenue: "Rs 380k", CPA: "Rs 1,240" },
-    after: { ROAS: "5.6x", Revenue: "Rs 1.56M", CPA: "Rs 410" },
-  },
-  {
-    industry: "SaaS · B2B",
-    client: "FitFuel SaaS",
-       image: "https://i.pinimg.com/736x/0c/d5/e7/0cd5e76f3f5e6d005100e5a2602b1a66.jpg",
-    problem: "High CPL with low sales-qualified rate. Sales team complaining about lead quality.",
-    strategy: "Defined SQL criteria, offline conversion import, lead form optimization, ICP-targeted Search.",
-    execution: [
-      "Set up Salesforce → GAds offline import",
-      "Tightened keyword themes",
-      "Killed broad match leakage",
-    ],
-    metrics: [
-      { label: "CTR", value: "7.2%" },
-      { label: "CPL", value: "Rs 880" },
-      { label: "SQL Rate", value: "31%" },
-      { label: "CPL Drop", value: "-62%" },
-    ],
-    before: { CPL: "Rs 2,310", "SQL Rate": "8%", "MQL/mo": "42" },
-    after: { CPL: "Rs 880", "SQL Rate": "31%", "MQL/mo": "138" },
-  },
-  {
-    industry: "Local · Home Services",
-    client: "QuickFix Plumbing",
-       image: "https://i.pinimg.com/736x/0c/d5/e7/0cd5e76f3f5e6d005100e5a2602b1a66.jpg",
-    problem: "Low call volume despite high spend. Untracked phone calls and bad geo targeting.",
-    strategy: "Call tracking, hyperlocal radius bidding, ad copy aligned to emergency intent.",
-    execution: [
-      "Implemented call extensions + tracking",
-      "Tightened to 12-mile radius",
-      "Launched call-only ads",
-    ],
-    metrics: [
-      { label: "ROAS", value: "4.2x" },
-      { label: "CTR", value: "9.1%" },
-      { label: "CPA", value: "Rs 320" },
-      { label: "Revenue", value: "+220%" },
-    ],
-    before: { Calls: "48/mo", "Cost per Call": "Rs 980", Revenue: "Rs 420k" },
-    after: { Calls: "186/mo", "Cost per Call": "Rs 320", Revenue: "Rs 1.34M" },
   },
 ];
 
@@ -96,132 +47,102 @@ function CaseStudiesPage() {
       <PageHero
         eyebrow="Case studies"
         title="Real campaigns. Real numbers."
-        subtitle="A look at how I diagnose, rebuild, and scale Google Ads accounts — across industries."
+        subtitle="A real roofing lead generation campaign, with results taken from the Google Ads dashboard."
       />
 
-      <section className="px-5 sm:px-6 lg:px-8 pb-20">
-        <div className="mx-auto max-w-7xl grid gap-8">
-          {cases.map((c, idx) => (
+      <section className="px-2 sm:px-6 lg:px-8 pb-20">
+        <div className="mx-auto max-w-7xl">
+          {cases.map((c) => (
             <article
               key={c.client}
-              className="rounded-2xl border border-border/50 bg-background/30 backdrop-blur-sm overflow-hidden"
+              className="overflow-hidden rounded-3xl border border-border/60 bg-background/60 shadow-xl shadow-primary/5 backdrop-blur-sm dark:border-white/15"
             >
-              {/* ── HEADER ── */}
-              <div className="px-6 md:px-8 pt-6 pb-5 border-b border-border/40 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                <div className="flex items-center gap-3 flex-wrap">
-                  <span className="text-xs uppercase tracking-[0.2em] text-muted-foreground font-medium">
-                    {String(idx + 1).padStart(2, "0")}
-                  </span>
-                  <span className="h-3.5 w-px bg-border/60" />
-                  <span className="inline-flex items-center rounded-full bg-primary/10 border border-primary/20 text-primary-glow px-2.5 py-0.5 text-xs font-medium">
-                    {c.industry}
-                  </span>
-                  <h2 className="text-xl md:text-2xl font-bold">{c.client}</h2>
-                </div>
-
-                {/* metric pills */}
-                <div className="flex flex-wrap gap-2">
-                  {c.metrics.map((m) => (
-                    <div
-                      key={m.label}
-                      className="rounded-lg border border-border/50 bg-background/50 px-3 py-1.5 text-center"
-                    >
-                      <div className="text-[10px] uppercase tracking-wider text-muted-foreground">
-                        {m.label}
-                      </div>
-                      <div className="text-sm font-bold gradient-text">{m.value}</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* ── BODY: Image left + Content right ── */}
-              <div className="grid md:grid-cols-5 gap-0">
-
-                {/* Image — left col */}
-                <div className="md:col-span-2 relative border-b md:border-b-0 md:border-r border-border/40">
-                  <img
-                    src={c.image}
-                    alt={`${c.client} Google Ads results`}
-                    className="w-full h-48 md:h-full object-cover object-top"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-background/60 via-transparent to-transparent" />
-                  <div className="absolute bottom-3 left-3">
-                    <span className="inline-flex items-center rounded-full bg-background/70 border border-border/50 backdrop-blur-sm px-2.5 py-1 text-[10px] text-muted-foreground">
-                      Campaign Screenshot
-                    </span>
+              <div className="grid md:grid-cols-[1.2fr_0.8fr]">
+                <div className="border-b border-border/50 bg-slate-50 p-3 dark:bg-slate-950/70 md:border-b-0 md:border-r md:p-4">
+                  <div className="overflow-hidden rounded-xl border border-border/50 bg-white shadow-sm">
+                    <img
+                      src={c.image}
+                      alt={`Google Ads campaign dashboard for ${c.client}, ${c.reportingPeriod}`}
+                      className="block h-auto w-full"
+                    />
+                  </div>
+                  <p className="mt-3 text-center text-xs font-medium text-muted-foreground">
+                    Google Ads results · {c.reportingPeriod}
+                  </p>
+                  <div className="mt-4 px-1">
+                    <h3 className="text-sm font-semibold">The challenge</h3>
+                    <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
+                      For a local roofing business, the goal is to turn ad spend
+                      into real enquiries—not just clicks. Tracking calls and
+                      lead forms alongside CPC and cost per call keeps lead
+                      activity and costs visible together.
+                    </p>
                   </div>
                 </div>
 
-                {/* Content — right col */}
-                <div className="md:col-span-3 p-6 md:p-8 grid gap-5">
-
-                  {/* Problem + Strategy */}
-                  <div className="grid sm:grid-cols-2 gap-4">
+                <div className="space-y-4 p-4 sm:p-5">
+                  <div className="flex items-start justify-between gap-4">
                     <div>
-                      <div className="text-xs uppercase tracking-wider text-primary-glow font-semibold mb-1.5">
-                        Problem
-                      </div>
-                      <p className="text-sm text-muted-foreground leading-relaxed">{c.problem}</p>
-                    </div>
-                    <div>
-                      <div className="text-xs uppercase tracking-wider text-primary-glow font-semibold mb-1.5">
-                        Strategy
-                      </div>
-                      <p className="text-sm text-muted-foreground leading-relaxed">{c.strategy}</p>
+                      <span className="inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary-glow">
+                        {c.industry}
+                      </span>
+                      <h2 className="mt-2 text-xl font-bold tracking-tight">
+                        {c.client}
+                      </h2>
+                      <p className="mt-1 text-sm text-muted-foreground">
+                        Google Ads lead generation performance
+                      </p>
                     </div>
                   </div>
 
-                  {/* Execution + Before/After side by side */}
-                  <div className="grid sm:grid-cols-2 gap-4">
-                    {/* Execution */}
-                    <div className="rounded-xl border border-border/40 bg-background/40 p-4">
-                      <div className="text-xs uppercase tracking-wider text-primary-glow font-semibold mb-2">
-                        Execution
-                      </div>
-                      <ul className="space-y-2">
-                        {c.execution.map((e) => (
-                          <li key={e} className="flex items-start gap-2 text-sm text-muted-foreground">
-                            <CheckCircle2 className="h-3.5 w-3.5 text-primary-glow mt-0.5 shrink-0" />
-                            {e}
-                          </li>
-                        ))}
-                      </ul>
+                  <div>
+                    <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                      <TrendingUp className="h-4 w-4 text-primary-glow" />
+                      Results
                     </div>
-
-                    {/* Before vs After */}
-                    <div className="rounded-xl border border-border/40 bg-background/40 p-4">
-                      <div className="text-xs uppercase tracking-wider text-primary-glow font-semibold flex items-center gap-1.5 mb-2">
-                        <TrendingUp className="h-3.5 w-3.5" /> Before vs After
-                      </div>
-                      <div className="space-y-2">
-                        {Object.keys(c.before).map((k) => (
-                          <div key={k} className="flex items-center gap-2 text-sm">
-                            <span className="text-muted-foreground w-20 shrink-0 text-xs">{k}</span>
-                            <span className="text-muted-foreground line-through text-xs">{c.before[k]}</span>
-                            <ArrowRight className="h-3 w-3 text-primary-glow shrink-0" />
-                            <span className="font-semibold gradient-text text-xs">{c.after[k]}</span>
+                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                      {c.metrics.map((metric, metricIndex) => (
+                        <div
+                          key={metric.label}
+                          className={`rounded-xl border p-2.5 ${
+                            metricIndex === 0
+                              ? "border-primary/25 bg-gradient-to-br from-primary/10 to-accent/5"
+                              : "border-border/50 bg-background/50"
+                          }`}
+                        >
+                          <div className="text-xs text-muted-foreground">
+                            {metric.label}
                           </div>
-                        ))}
-                      </div>
+                          <div className="mt-1 text-base font-bold tracking-tight sm:text-lg">
+                            {metricIndex === 0 ? (
+                              <span className="gradient-text">{metric.value}</span>
+                            ) : (
+                              metric.value
+                            )}
+                          </div>
+                        </div>
+                      ))}
                     </div>
                   </div>
+
+                  <p className="rounded-xl border border-border/50 bg-background/40 p-2.5 text-xs leading-5 text-muted-foreground">
+                    {c.summary}
+                  </p>
                 </div>
               </div>
 
-              {/* ── FOOTER ── */}
-              <div className="px-6 md:px-8 py-4 border-t border-border/40 flex items-center justify-between gap-4">
-                <p className="text-sm text-muted-foreground">Ready to get similar results?</p>
+              <div className="flex flex-col items-start justify-between gap-3 border-t border-border/50 bg-background/30 px-5 py-4 sm:flex-row sm:items-center sm:px-7">
+                <p className="text-sm text-muted-foreground">
+                  Ready to get similar results?
+                </p>
                 <a
                   href="https://wa.me/923119091924"
                   target="_blank"
                   rel="noreferrer"
-                  className="group relative isolate inline-flex items-center gap-2 overflow-hidden rounded-xl border border-primary/60 bg-background/60 px-4 py-2 text-sm font-semibold text-primary transition-all duration-300 hover:border-primary"
+                  className="inline-flex items-center gap-2 rounded-lg bg-primary/10 px-4 py-2 text-sm font-semibold text-primary"
                 >
-                  <span className="absolute inset-y-0 left-0 w-0 rounded-xl bg-gradient-to-r from-primary to-accent transition-all duration-300 ease-out group-hover:w-full" />
-                  <span className="relative z-10 flex items-center gap-2 group-hover:text-primary-foreground">
-                    Let's Talk <ArrowRight className="h-3.5 w-3.5" />
-                  </span>
+                  Let's Talk
+                  <ArrowRight className="h-4 w-4" />
                 </a>
               </div>
             </article>

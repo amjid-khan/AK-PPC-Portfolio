@@ -38,7 +38,7 @@ export function FAQ() {
           <div key={f.q} className="rounded-2xl glass overflow-hidden">
             <button
               onClick={() => setOpen(isOpen ? null : i)}
-              className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
+              className="faq-toggle flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
             >
               <span className="font-medium">{f.q}</span>
               <ChevronDown

@@ -8,7 +8,7 @@ export function CTASection({
   primaryTo = "https://wa.me/923119091924",
 }) {
   return (
-    <section className="relative px-5 sm:px-6 lg:px-8 py-20">
+    <section className="relative px-2 sm:px-6 lg:px-8 py-20">
       <div className="mx-auto max-w-7xl">
         
         {/* Gradient border wrapper (new) */}

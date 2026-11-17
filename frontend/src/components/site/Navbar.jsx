@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 import {
   Menu,
   X,
-  Sparkles,
   Sun,
   Moon,
   Linkedin,
@@ -11,6 +10,7 @@ import {
   Instagram,
   Phone,
 } from "lucide-react";
+import logo from "@/assets/logo.png";
 
 const links = [
   { to: "/", label: "Home" },
@@ -77,13 +77,13 @@ export function Navbar() {
           TOP SOCIAL / PHONE BAR
       ====================================================== */}
       <div className="fixed left-0 right-0 top-0 z-[60] w-full bg-background">
-        <div className="mx-auto max-w-[1800px] px-7">
+        <div className="mx-auto max-w-[1800px] px-2 sm:px-6 lg:px-8">
           <div className="flex h-9 items-center justify-between border-b border-foreground/[0.10]">
             
             {/* Social Icons */}
             <div className="flex items-center gap-1">
               <a
-                href="#"
+                href="https://www.linkedin.com/in/amjid-kurmywal-9323133a8/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
@@ -93,7 +93,7 @@ export function Navbar() {
               </a>
 
               <a
-                href="#"
+                href="https://www.facebook.com/profile.php?id=61595279667847"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
@@ -103,7 +103,7 @@ export function Navbar() {
               </a>
 
               <a
-                href="#"
+                href="https://www.instagram.com/amjidkrurmywal/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
@@ -135,7 +135,7 @@ export function Navbar() {
             : ""
         }`}
       >
-        <div className="mx-auto max-w-[1800px] px-7">
+        <div className="mx-auto max-w-[1800px] px-2 sm:px-6 lg:px-8">
           <div
             className={`flex items-center justify-between transition-all duration-300 ${
               scrolled ? "py-2.5" : "py-4"
@@ -148,11 +148,14 @@ export function Navbar() {
               to="/"
               className="flex items-center gap-2"
             >
-              <span className="relative inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-accent glow-soft">
-                <Sparkles className="h-5 w-5 text-primary-foreground" />
-              </span>
+              <img
+                src={logo}
+                alt=""
+                className="h-10 w-10 object-contain"
+                style={{ filter: "hue-rotate(60deg) saturate(1.15)" }}
+              />
 
-              <span className="hidden flex-col leading-tight sm:flex">
+              <span className="flex flex-col leading-tight">
                 <span className="text-sm font-bold tracking-tight">
                   Amjid Kurmywal
                 </span>
@@ -193,7 +196,7 @@ export function Navbar() {
               {/* Theme Toggle */}
               <button
                 onClick={toggleTheme}
-                className="hidden h-9 w-9 items-center justify-center rounded-xl bg-background text-foreground ring-1 ring-foreground/20 transition-colors hover:bg-secondary/70 lg:inline-flex"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-background text-foreground ring-1 ring-foreground/20 transition-colors hover:bg-secondary/70"
                 aria-label={
                   theme === "dark"
                     ? "Switch to light theme"
@@ -249,29 +252,6 @@ export function Navbar() {
           {open && (
             <div className="mb-3 rounded-2xl border border-foreground/[0.08] bg-background p-3 shadow-lg lg:hidden">
               <div className="flex flex-col gap-1">
-
-                {/* Mobile Theme */}
-                <button
-                  onClick={toggleTheme}
-                  className="mb-1 inline-flex w-fit items-center justify-center rounded-lg bg-secondary/60 p-2 text-foreground transition-colors hover:bg-secondary/80"
-                  aria-label={
-                    theme === "dark"
-                      ? "Switch to light theme"
-                      : "Switch to dark theme"
-                  }
-                  title={
-                    theme === "dark"
-                      ? "Light mode"
-                      : "Dark mode"
-                  }
-                >
-                  {theme === "dark" ? (
-                    <Sun className="h-4 w-4" />
-                  ) : (
-                    <Moon className="h-4 w-4" />
-                  )}
-                </button>
-
                 {/* Mobile Links */}
                 {links.map((l) => (
                   <Link
