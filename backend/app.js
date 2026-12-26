@@ -46,6 +46,13 @@ connectDB().catch((err) => {
 });
 
 // Routes
+app.get("/", (req, res) => {
+  res.json({
+    status: "success",
+    message: "AK PPC Backend is running!"
+  });
+});
+
 app.post("/api/audit", async (req, res) => {
   try {
     const result = await auditPOST({
