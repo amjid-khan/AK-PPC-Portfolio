@@ -3,10 +3,12 @@ import axios from "axios";
 const configuredBaseURL = import.meta.env.VITE_API_BASE_URL?.trim();
 
 const baseURL = configuredBaseURL
-  ? configuredBaseURL.replace(/\/+$/, "")
+  ? configuredBaseURL
+      .replace(/\/+$/, "")
+      .replace(/^(https?:\/\/[^/]+)$/, "$1/api")
   : import.meta.env.DEV
     ? "http://localhost:5000/api"
-    : "https://google-ads-portfolio-bknd.vercel.app/api";
+    : "https://ak-ppc-portfolio.vercel.app/api";
 
 export const api = axios.create({
   baseURL,

@@ -10,6 +10,7 @@ dotenv.config({ override: true });
 const app = express();
 const DEFAULT_PORT = Number(process.env.PORT) || 5000;
 const allowedOrigins = [
+  "https://amjidads.vercel.app",
   "https://amjidkurmywal.vercel.app",
   "https://www.amjidkurmywal.vercel.app",
   "https://google-ads-portfolio-bknd.vercel.app",
