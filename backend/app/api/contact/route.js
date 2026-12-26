@@ -9,11 +9,16 @@ export async function POST(req) {
     const body = await req.json();
 
     const contact = await createContact(body);
-    await sendLeadNotification({ type: "contact", payload: contact.toObject() });
+    const mail = await sendLeadNotification({
+      type: "contact",
+      payload: contact.toObject(),
+    });
 
     return Response.json({
       success: true,
       message: "Contact submitted successfully",
+      // The lead is already saved, so a mail failure is reported without failing the request.
+      emailSent: !mail.skipped,
       data: contact,
     });
   } catch (error) {
