@@ -295,7 +295,7 @@ function HomePage() {
   return (
     <>
       {/* HERO */}
-      <section className="relative overflow-hidden pt-20 md:pt-28 pb-14 md:pb-18">
+      <section className="relative overflow-hidden pt-32 lg:pt-28 pb-14 md:pb-18">
         <img
           src={heroBg}
           alt=""

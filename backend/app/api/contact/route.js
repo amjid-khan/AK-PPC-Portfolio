@@ -3,9 +3,9 @@ import connectDB from "../../../lib/db.js";
 import { sendLeadNotification } from "../../../lib/mailer.js";
 
 export async function POST(req) {
-  await connectDB();
-
   try {
+    await connectDB();
+
     const body = await req.json();
 
     const contact = await createContact(body);
@@ -17,8 +17,16 @@ export async function POST(req) {
       data: contact,
     });
   } catch (error) {
+    if (error.name === "ValidationError") {
+      return Response.json(
+        { success: false, message: error.message },
+        { status: 400 }
+      );
+    }
+
+    console.error("Contact submission failed:", error.message);
     return Response.json(
-      { success: false, message: error.message },
+      { success: false, message: "Could not save your message. Please try again later." },
       { status: 500 }
     );
   }

@@ -14,6 +14,7 @@ const allowedOrigins = [
   "https://www.amjidkurmywal.vercel.app",
   "https://google-ads-portfolio-bknd.vercel.app",
   "http://localhost:5173",
+  "http://localhost:8080",
   "http://localhost:3000",
   "http://localhost:4173",
   "http://localhost:5000",

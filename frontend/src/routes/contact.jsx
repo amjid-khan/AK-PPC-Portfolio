@@ -68,10 +68,12 @@ function ContactPage() {
             <form
               onSubmit={async (e) => {
                 e.preventDefault();
+                // React clears e.currentTarget once the handler awaits, so keep a reference.
+                const form = e.currentTarget;
                 setError("");
                 setLoading(true);
                 try {
-                  const fd = new FormData(e.currentTarget);
+                  const fd = new FormData(form);
                   await submitContact({
                     name: String(fd.get("name") ?? ""),
                     email: String(fd.get("email") ?? ""),
@@ -82,9 +84,10 @@ function ContactPage() {
                     source: "contact-page",
                   });
 
-                  e.currentTarget.reset();
+                  form.reset();
                   navigate({ to: "/thank-you", search: { type: "contact" } });
                 } catch (err) {
+                  console.error("Contact form submission failed:", err);
                   setError("Something went wrong. Please try again in a minute.");
                 } finally {
                   setLoading(false);

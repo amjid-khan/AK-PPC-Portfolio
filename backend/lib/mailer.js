@@ -1,6 +1,6 @@
 import nodemailer from "nodemailer";
 
-const MAIL_TO = process.env.MAIL_TO || "amjidkumywal170@gmail.com";
+const DEFAULT_MAIL_TO = "amjidkurmywal170@gmail.com";
 
 function createTransporter() {
   const user = process.env.MAIL_USER || process.env.EMAIL_USER;
@@ -34,7 +34,8 @@ export async function sendLeadNotification({ type, payload }) {
   try {
     await transporter.sendMail({
       from: process.env.MAIL_FROM || process.env.MAIL_USER || process.env.EMAIL_USER,
-      to: MAIL_TO,
+      // Read at send time: this module is imported before dotenv loads .env.
+      to: process.env.MAIL_TO || DEFAULT_MAIL_TO,
       subject: `New ${type} submission`,
       html: `
         <h2>New ${type} submission</h2>
