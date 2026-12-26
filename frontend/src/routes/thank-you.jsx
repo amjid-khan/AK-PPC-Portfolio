@@ -1,5 +1,5 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { CheckCircle2, ArrowRight, Sparkles, MessageCircle, Mail } from "lucide-react";
+import { ArrowRight, Check, Mail, MessageCircle } from "lucide-react";
 
 export const Route = createFileRoute("/thank-you")({
   validateSearch: (search) => ({
@@ -8,7 +8,11 @@ export const Route = createFileRoute("/thank-you")({
   head: () => ({
     meta: [
       { title: "Thank You | Amjid Kurmywal" },
-      { name: "description", content: "Your message has been received successfully. We'll get back to you soon." },
+      {
+        name: "description",
+        content:
+          "Your message has been received successfully. We'll get back to you soon.",
+      },
     ],
   }),
   component: ThankYouPage,
@@ -16,76 +20,95 @@ export const Route = createFileRoute("/thank-you")({
 
 function ThankYouPage() {
   const { type } = Route.useSearch();
-
   const isContact = type === "contact";
 
+  const steps = [
+    { title: isContact ? "Message received" : "Request received", done: true },
+    { title: "I review your details" },
+    { title: isContact ? "Reply within 24 hours" : "I follow up shortly" },
+  ];
+
   return (
-    <section className="px-2 pt-32 pb-20 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-4xl overflow-hidden rounded-[2rem] border border-border/60 bg-background/80 shadow-[0_20px_80px_rgba(168,85,247,0.12)] backdrop-blur-sm">
-        <div className="relative overflow-hidden px-6 py-10 md:px-14 md:py-14">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(168,85,247,0.18),_transparent_40%),radial-gradient(circle_at_bottom_right,_rgba(34,211,238,0.15),_transparent_35%)]" />
-          <div className="relative text-center">
-            <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-primary to-accent text-primary-foreground shadow-lg shadow-primary/20">
-              <CheckCircle2 className="h-10 w-10" />
-            </div>
+    // The navbar is fixed (about 108px tall), so the top padding has to clear it.
+    <section className="relative isolate flex min-h-[85vh] items-center overflow-hidden px-4 pb-20 pt-40 sm:px-6 md:pb-24 md:pt-44">
+      <div className="grid-bg pointer-events-none absolute inset-0 -z-10" />
+      <div className="pointer-events-none absolute left-1/2 top-24 -z-10 h-80 w-80 -translate-x-1/2 rounded-full bg-primary/20 blur-3xl" />
 
-            <Sparkles className="mx-auto mt-6 h-6 w-6 text-primary-glow" />
-
-            <h1 className="mt-4 text-3xl font-bold tracking-tight md:text-5xl">
-              Thank You!
-            </h1>
-
-            <p className="mx-auto mt-4 max-w-2xl text-base text-muted-foreground md:text-lg">
-              {isContact
-                ? "Your message has been received successfully. I’ll get back to you within 24 hours with the next steps."
-                : "Your request has been received successfully. I’ll review it and follow up shortly."}
-            </p>
-
-            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <Link
-                to="/"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary to-accent px-6 py-3 font-semibold text-primary-foreground glow-primary"
-              >
-                Back to Home <ArrowRight className="h-4 w-4" />
-              </Link>
-
-              <Link
-                to="/contact"
-                className="inline-flex items-center justify-center rounded-xl border border-border bg-background px-6 py-3 font-semibold text-foreground transition-colors hover:bg-secondary/60"
-              >
-                Send Another Message
-              </Link>
-            </div>
-
-            <div className="mt-10 grid gap-3 text-left sm:grid-cols-2">
-              <a
-                href="https://wa.me/923119091924"
-                className="flex items-center gap-3 rounded-2xl border border-border/60 bg-background/60 p-4 transition-colors hover:border-primary/30 hover:bg-secondary/40"
-              >
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#25D366] text-white">
-                  <MessageCircle className="h-5 w-5" />
-                </span>
-                <div>
-                  <div className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Quick Contact</div>
-                  <div className="font-semibold">WhatsApp</div>
-                </div>
-              </a>
-
-              <a
-                href="mailto:amjidkurmywal170@gmail.com"
-                className="flex items-center gap-3 rounded-2xl border border-border/60 bg-background/60 p-4 transition-colors hover:border-primary/30 hover:bg-secondary/40"
-              >
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-accent text-primary-foreground">
-                  <Mail className="h-5 w-5" />
-                </span>
-                <div>
-                  <div className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Email Me</div>
-                  <div className="font-semibold">amjidkurmywal170@gmail.com</div>
-                </div>
-              </a>
-            </div>
-          </div>
+      <div className="mx-auto w-full max-w-3xl text-center motion-safe:animate-fade-up">
+        <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-primary to-accent text-primary-foreground ring-8 ring-primary/10">
+          <Check aria-hidden="true" className="h-10 w-10" strokeWidth={2.5} />
         </div>
+
+        <h1 className="mt-8 text-5xl font-bold tracking-tight sm:text-6xl">
+          Thank you!
+        </h1>
+        <p className="mx-auto mt-5 max-w-xl text-balance text-base leading-relaxed text-muted-foreground sm:text-lg">
+          {isContact
+            ? "Your message is safely with me. I’ll get back to you within 24 hours with the next steps."
+            : "Your request is safely with me. I’ll review it and follow up shortly."}
+        </p>
+
+        <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+          <Link
+            to="/"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary to-accent px-7 py-3.5 font-semibold text-primary-foreground"
+          >
+            Back to Home <ArrowRight aria-hidden="true" className="h-4 w-4" />
+          </Link>
+          <Link
+            to="/case-studies"
+            className="inline-flex items-center justify-center rounded-xl border border-border bg-background/70 px-7 py-3.5 font-semibold text-foreground"
+          >
+            See Case Studies
+          </Link>
+        </div>
+
+        <ol className="mx-auto mt-14 grid max-w-2xl gap-4 text-left sm:grid-cols-3 sm:gap-6 sm:text-center">
+          {steps.map((step, i) => (
+            <li
+              key={step.title}
+              className="flex items-center gap-3 sm:flex-col sm:border-t sm:border-border sm:pt-5"
+            >
+              <span
+                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold ${
+                  step.done
+                    ? "bg-success/15 text-success"
+                    : "bg-secondary text-secondary-foreground"
+                }`}
+              >
+                {step.done ? (
+                  <Check aria-hidden="true" className="h-4 w-4" />
+                ) : (
+                  i + 1
+                )}
+              </span>
+              <span className="text-sm font-medium">{step.title}</span>
+            </li>
+          ))}
+        </ol>
+
+        <p className="mt-12 flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-sm text-muted-foreground">
+          <span className="w-full sm:w-auto">Need a faster reply?</span>
+          <a
+            href="https://wa.me/923119091924"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 font-medium text-foreground underline-offset-4 hover:underline"
+          >
+            <MessageCircle
+              aria-hidden="true"
+              className="h-4 w-4 text-success"
+            />
+            WhatsApp
+          </a>
+          <a
+            href="mailto:amjidkurmywal170@gmail.com"
+            className="inline-flex items-center gap-2 font-medium text-foreground underline-offset-4 hover:underline"
+          >
+            <Mail aria-hidden="true" className="h-4 w-4 text-primary" />
+            Email me
+          </a>
+        </p>
       </div>
     </section>
   );
