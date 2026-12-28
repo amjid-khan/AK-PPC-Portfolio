@@ -77,11 +77,11 @@ export function Navbar() {
           TOP SOCIAL / PHONE BAR
       ====================================================== */}
       <div className="fixed left-0 right-0 top-0 z-[60] w-full bg-background">
-        <div className="mx-auto max-w-[1800px] px-2 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-2 sm:px-6 lg:px-8">
           <div className="flex h-9 items-center justify-between border-b border-foreground/[0.10]">
             
             {/* Social Icons */}
-            <div className="flex items-center gap-1">
+            <div className="-ml-[7px] flex items-center gap-1">
               <a
                 href="https://www.linkedin.com/in/amjid-kurmywal-9323133a8/"
                 target="_blank"
@@ -135,7 +135,7 @@ export function Navbar() {
             : ""
         }`}
       >
-        <div className="mx-auto max-w-[1800px] px-2 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-2 sm:px-6 lg:px-8">
           <div
             className={`flex items-center justify-between transition-all duration-300 ${
               scrolled ? "py-2.5" : "py-4"

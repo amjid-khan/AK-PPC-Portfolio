@@ -115,7 +115,7 @@ function ReviewPage() {
                         aria-hidden="true"
                         className={`h-8 w-8 ${
                           n <= rating
-                            ? "fill-current text-primary-glow"
+                            ? "fill-current text-star"
                             : "text-muted-foreground/50"
                         }`}
                       />

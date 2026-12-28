@@ -9,7 +9,6 @@ import {
   Search,
   ShoppingBag,
   Sparkles,
-  Star,
   Target,
   TrendingUp,
   Users,
@@ -23,6 +22,7 @@ import { Counter } from "@/components/site/Counter";
 import { SectionHeader } from "@/components/site/SectionHeader";
 import { CTASection } from "@/components/site/CTASection";
 import { FAQ } from "@/components/site/FAQ";
+import { StarRating, reviewCountLabel } from "@/components/site/StarRating";
 import { getReviews } from "@/lib/api";
 
 export const Route = createFileRoute("/")({
@@ -135,19 +135,29 @@ const initials = (name) =>
     .join("")
     .toUpperCase();
 
+const reviewDate = (value) =>
+  new Date(value).toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+
 function TestimonialsSection() {
   // null while loading
   const [reviews, setReviews] = React.useState(null);
+  const [summary, setSummary] = React.useState(null);
 
   React.useEffect(() => {
     let active = true;
     getReviews()
       .catch((err) => {
         console.error("Could not load reviews:", err);
-        return [];
+        return { reviews: [] };
       })
       .then((data) => {
-        if (active) setReviews(data);
+        if (!active) return;
+        setReviews(data.reviews);
+        setSummary(data.summary);
       });
     return () => {
       active = false;
@@ -163,6 +173,15 @@ function TestimonialsSection() {
         eyebrow="Wall of love"
         title="Clients who scaled with me"
       />
+      {summary?.count ? (
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+          <span className="text-2xl font-bold">{summary.average.toFixed(1)}</span>
+          <StarRating rating={summary.average.toFixed(1)} className="h-5" />
+          <span className="text-sm text-muted-foreground">
+            Based on {reviewCountLabel(summary.count)}
+          </span>
+        </div>
+      ) : null}
       {reviews ? (
         <TestimonialSlider testimonials={reviews} />
       ) : (
@@ -223,18 +242,15 @@ function TestimonialSlider({ testimonials }) {
                 i > 0 ? "hidden md:flex" : ""
               }`}
             >
-              <div
-                role="img"
-                aria-label={`${t.rating} out of 5 stars`}
-                className="flex items-center gap-1 text-primary-glow"
-              >
-                {[...Array(t.rating)].map((_, i) => (
-                  <Star key={i} className="h-4 w-4 fill-current" />
-                ))}
+              <div className="flex items-center justify-between gap-3">
+                <StarRating rating={t.rating} />
+                <time dateTime={t.createdAt} className="text-xs text-muted-foreground">
+                  {reviewDate(t.createdAt)}
+                </time>
               </div>
 
               <p className="mt-4 flex-1 break-words text-sm leading-relaxed text-foreground/80">
-                "{t.review}"
+                {t.review}
               </p>
 
               <div className="mt-5 flex min-h-14 items-center justify-between gap-3 border-t border-border/40 pt-4">
@@ -253,9 +269,10 @@ function TestimonialSlider({ testimonials }) {
                   </div>
                 </div>
                 {t.result ? (
-                  <span className="max-w-[50%] shrink-0 break-words text-right text-xs font-semibold text-primary-glow">
-                    {t.result}
-                  </span>
+                  <div className="max-w-[50%] shrink-0 break-words text-right text-xs">
+                    <div className="text-muted-foreground">Result</div>
+                    <div className="font-semibold">{t.result}</div>
+                  </div>
                 ) : null}
               </div>
             </div>

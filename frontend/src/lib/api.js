@@ -31,9 +31,18 @@ export async function submitReview(payload) {
   return data;
 }
 
-export async function getReviews() {
-  const { data } = await api.get("/reviews");
-  return data.data;
+let reviewsRequest;
+
+// The homepage and footer both need this, so they share one request per page load.
+export function getReviews() {
+  reviewsRequest ??= api
+    .get("/reviews")
+    .then(({ data }) => ({ reviews: data.data, summary: data.summary }))
+    .catch((err) => {
+      reviewsRequest = undefined;
+      throw err;
+    });
+  return reviewsRequest;
 }
 
 const withToken = (token) => ({ headers: { Authorization: `Bearer ${token}` } });

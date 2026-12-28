@@ -40,6 +40,15 @@ export const getApprovedReviews = () =>
     .select(PUBLIC_FIELDS)
     .lean();
 
+// Covers every approved review, not just the ones the list above returns.
+export const getReviewSummary = async () => {
+  const [summary] = await Review.aggregate([
+    { $match: { status: "approved" } },
+    { $group: { _id: null, count: { $sum: 1 }, average: { $avg: "$rating" } } },
+  ]);
+  return { count: summary?.count ?? 0, average: summary?.average ?? 0 };
+};
+
 // Returns null for an unknown id and for a wrong token alike.
 export const findReviewByToken = async (id, token) => {
   if (!token || !mongoose.isObjectIdOrHexString(id)) return null;

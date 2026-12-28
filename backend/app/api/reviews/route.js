@@ -2,6 +2,7 @@ import {
   createReview,
   findReviewByToken,
   getApprovedReviews,
+  getReviewSummary,
   isRateLimited,
   setReviewStatus,
 } from "../../../controllers/reviewController.js";
@@ -16,11 +17,15 @@ const serverError = (action, error) => {
   return fail(500, "Something went wrong. Please try again later.");
 };
 
-// Public: approved reviews for the homepage.
+// Public: approved reviews, plus their total count and average rating.
 export async function GET() {
   try {
     await connectDB();
-    return Response.json({ success: true, data: await getApprovedReviews() });
+    const [data, summary] = await Promise.all([
+      getApprovedReviews(),
+      getReviewSummary(),
+    ]);
+    return Response.json({ success: true, data, summary });
   } catch (error) {
     return serverError("Loading reviews", error);
   }

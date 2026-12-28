@@ -1,6 +1,9 @@
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Mail, MessageCircle, MapPin, Linkedin, Instagram, Facebook, Star, ShieldCheck } from "lucide-react";
+import { Mail, MessageCircle, MapPin, Linkedin, Instagram, Facebook, ShieldCheck } from "lucide-react";
 import logo from "@/assets/logo.png";
+import { StarRating, reviewCountLabel } from "@/components/site/StarRating";
+import { getReviews } from "@/lib/api";
 
 const pages = [
   { to: "/", label: "Home" },
@@ -18,6 +21,34 @@ const services = [
   "Remarketing",
   "Lead Generation",
 ];
+
+// Real numbers from approved reviews. Shows nothing until there is at least one.
+function RatingBadge() {
+  const [summary, setSummary] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+    getReviews()
+      .then((data) => {
+        if (active) setSummary(data.summary);
+      })
+      .catch((err) => console.error("Could not load the rating:", err));
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  if (!summary?.count) return null;
+
+  const average = summary.average.toFixed(1);
+  return (
+    <span className="inline-flex items-center gap-1.5 rounded-full glass px-2.5 py-1 text-[11px]">
+      <span className="font-semibold">{average}</span>
+      <StarRating rating={average} className="h-3.5" />
+      <span className="text-muted-foreground">({reviewCountLabel(summary.count)})</span>
+    </span>
+  );
+}
 
 export function Footer() {
   return (
@@ -43,13 +74,11 @@ export function Footer() {
             <p className="mt-4 text-sm text-muted-foreground">
               Google Ads Expert | Driving Real Results for eCommerce, Local & SaaS brands.
             </p>
-            <div className="mt-5 flex items-center gap-2">
+            <div className="mt-5 flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1 rounded-full glass px-2.5 py-1 text-[11px]">
                 <ShieldCheck className="h-3.5 w-3.5 text-primary-glow" /> Google Certified
               </span>
-              <span className="inline-flex items-center gap-1 rounded-full glass px-2.5 py-1 text-[11px]">
-                <Star className="h-3.5 w-3.5 text-primary-glow" /> 5-Star Rated
-              </span>
+              <RatingBadge />
             </div>
           </div>
 
