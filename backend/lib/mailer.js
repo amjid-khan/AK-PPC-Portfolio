@@ -76,7 +76,7 @@ export async function sendReviewNotification({ review, token }) {
   const link = `${getSiteUrl()}/review-approval?id=${review._id}#${token}`;
 
   try {
-    await transporter.sendMail({
+    const info = await transporter.sendMail({
       from: process.env.MAIL_FROM || process.env.MAIL_USER || process.env.EMAIL_USER,
       to: process.env.MAIL_TO || DEFAULT_MAIL_TO,
       subject: `New ${review.rating}-star review to approve`,
@@ -91,6 +91,7 @@ export async function sendReviewNotification({ review, token }) {
         <p>Keep this email private. Anyone with the link can approve or reject the review.</p>
       `,
     });
+    console.log(`Review email accepted by Gmail: ${info.messageId}`);
   } catch (error) {
     console.error("Failed to send review email:", error.message);
     return { skipped: true, reason: error.message };

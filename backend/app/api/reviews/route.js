@@ -52,7 +52,10 @@ export async function POST(req) {
       );
     }
 
-    return Response.json(received, { status: 201 });
+    return Response.json(
+      { ...received, emailSent: !mail.skipped },
+      { status: 201 }
+    );
   } catch (error) {
     if (error.name === "ValidationError") return fail(400, error.message);
     return serverError("Review submission", error);
