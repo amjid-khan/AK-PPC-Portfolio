@@ -23,6 +23,7 @@ import { Counter } from "@/components/site/Counter";
 import { SectionHeader } from "@/components/site/SectionHeader";
 import { CTASection } from "@/components/site/CTASection";
 import { FAQ } from "@/components/site/FAQ";
+import { getReviews } from "@/lib/api";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -99,63 +100,6 @@ const stats = [
   { label: "Campaigns Managed", value: 45, suffix: "+" },
 ];
 
-const testimonials = [
-  {
-    name: "Sara Ahmed",
-    business: "Bloom Boutique",
-    review:
-      "Amjid turned our ad spend into a profit machine. ROAS doubled in 6 weeks. The restructuring he did on our Shopping campaigns was exactly what we needed.",
-    result: "ROAS 2.1x → 5.4x",
-    image:
-      "https://api.dicebear.com/7.x/initials/svg?seed=Sara Ahmed&backgroundColor=7c3aed",
-  },
-  {
-    name: "Hassan Iqbal",
-    business: "FitFuel SaaS",
-    review:
-      "Lead quality is night and day. CPL down 62% while volume tripled. Amjid really understands how to target the right audience at the right time.",
-    result: "CPL down 62%",
-    image:
-      "https://api.dicebear.com/7.x/initials/svg?seed=Hassan Iqbal&backgroundColor=0891b2",
-  },
-  {
-    name: "Maria Khan",
-    business: "Urban Decor",
-    review:
-      "Finally a marketer who reports honestly and ships results. No fluff, just clear data and consistent growth every single month.",
-    result: "Revenue +320%",
-    image:
-      "https://api.dicebear.com/7.x/initials/svg?seed=Maria Khan&backgroundColor=be185d",
-  },
-  {
-    name: "Usman Tariq",
-    business: "TechGear PK",
-    review:
-      "Our Shopping campaigns were bleeding money. After Amjid restructured everything, we hit 6x ROAS within 45 days. Genuinely impressed.",
-    result: "ROAS 1.4x → 6x",
-    image:
-      "https://api.dicebear.com/7.x/initials/svg?seed=Usman Tariq&backgroundColor=15803d",
-  },
-  {
-    name: "Ayesha Raza",
-    business: "Skin & Glow",
-    review:
-      "Our cost per purchase dropped by 48% while our monthly revenue scaled 2.5x. Best investment we've made in marketing so far.",
-    result: "CPA down 48%",
-    image:
-      "https://api.dicebear.com/7.x/initials/svg?seed=Ayesha Raza&backgroundColor=b45309",
-  },
-  {
-    name: "Bilal Chaudhry",
-    business: "AutoParts Hub",
-    review:
-      "We were getting irrelevant clicks and zero conversions. Amjid fixed our keyword structure and now we're getting qualified buyers daily.",
-    result: "Conv. Rate +220%",
-    image:
-      "https://api.dicebear.com/7.x/initials/svg?seed=Bilal Chaudhry&backgroundColor=7c3aed",
-  },
-];
-
 const tools = [
   {
     name: "Google Ads",
@@ -183,10 +127,71 @@ const tools = [
   },
 ];
 
-function TestimonialSlider() {
+const initials = (name) =>
+  name
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((word) => word[0])
+    .join("")
+    .toUpperCase();
+
+function TestimonialsSection() {
+  // null while loading
+  const [reviews, setReviews] = React.useState(null);
+
+  React.useEffect(() => {
+    let active = true;
+    getReviews()
+      .catch((err) => {
+        console.error("Could not load reviews:", err);
+        return [];
+      })
+      .then((data) => {
+        if (active) setReviews(data);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  // Nothing approved yet, or the API is down: hide the whole section.
+  if (reviews?.length === 0) return null;
+
+  return (
+    <section className="px-2 sm:px-6 lg:px-8 py-20">
+      <SectionHeader
+        eyebrow="Wall of love"
+        title="Clients who scaled with me"
+      />
+      {reviews ? (
+        <TestimonialSlider testimonials={reviews} />
+      ) : (
+        <div
+          role="status"
+          aria-label="Loading reviews"
+          className="mx-auto mt-10 grid max-w-7xl gap-5 md:grid-cols-3"
+        >
+          {[0, 1, 2].map((i) => (
+            <div
+              key={i}
+              className={`h-56 rounded-2xl border border-border/60 bg-background/30 motion-safe:animate-pulse ${
+                i > 0 ? "hidden md:block" : ""
+              }`}
+            />
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+
+function TestimonialSlider({ testimonials }) {
   const [current, setCurrent] = React.useState(0);
   const total = testimonials.length;
-  const visible = 3;
+  const visible = Math.min(3, total);
+  // Desktop shows three at once, so it only needs controls beyond that.
+  const desktopArrows = total > 3 ? "md:inline-flex" : "";
+  const columns = ["", "md:mx-auto md:max-w-md", "md:grid-cols-2", "md:grid-cols-3"][visible];
 
   const prev = () => setCurrent((c) => (c - 1 + total) % total);
   const next = () => setCurrent((c) => (c + 1) % total);
@@ -205,36 +210,41 @@ function TestimonialSlider() {
         <button
           onClick={prev}
           aria-label="Previous reviews"
-          className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border/60 bg-background/50 text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground md:inline-flex"
+          className={`hidden h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border/60 bg-background/50 text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground ${desktopArrows}`}
         >
           <ArrowLeft className="h-4 w-4" />
         </button>
 
-        <div className="grid min-w-0 flex-1 grid-cols-1 gap-5 md:grid-cols-3">
+        <div className={`grid min-w-0 flex-1 grid-cols-1 gap-5 ${columns}`}>
           {getVisible().map((t, i) => (
             <div
-              key={`${t.name}-${i}`}
+              key={t._id}
               className={`flex h-full min-h-56 min-w-0 flex-col rounded-2xl border border-border/60 bg-background/30 p-5 backdrop-blur-sm sm:p-6 ${
                 i > 0 ? "hidden md:flex" : ""
               }`}
             >
-              <div className="flex items-center gap-1 text-primary-glow">
-                {[...Array(5)].map((_, i) => (
+              <div
+                role="img"
+                aria-label={`${t.rating} out of 5 stars`}
+                className="flex items-center gap-1 text-primary-glow"
+              >
+                {[...Array(t.rating)].map((_, i) => (
                   <Star key={i} className="h-4 w-4 fill-current" />
                 ))}
               </div>
 
-              <p className="mt-4 flex-1 text-sm leading-relaxed text-foreground/80">
+              <p className="mt-4 flex-1 break-words text-sm leading-relaxed text-foreground/80">
                 "{t.review}"
               </p>
 
               <div className="mt-5 flex min-h-14 items-center justify-between gap-3 border-t border-border/40 pt-4">
                 <div className="flex min-w-0 items-center gap-3">
-                  <img
-                    src={t.image}
-                    alt={t.name}
-                    className="h-9 w-9 shrink-0 rounded-full border border-border/50"
-                  />
+                  <span
+                    aria-hidden="true"
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/15 text-xs font-semibold text-primary-glow"
+                  >
+                    {initials(t.name)}
+                  </span>
                   <div className="min-w-0">
                     <div className="truncate text-sm font-semibold">{t.name}</div>
                     <div className="truncate text-xs text-muted-foreground">
@@ -242,9 +252,11 @@ function TestimonialSlider() {
                     </div>
                   </div>
                 </div>
-                <span className="shrink-0 whitespace-nowrap text-xs font-semibold text-primary-glow">
-                  {t.result}
-                </span>
+                {t.result ? (
+                  <span className="max-w-[50%] shrink-0 break-words text-right text-xs font-semibold text-primary-glow">
+                    {t.result}
+                  </span>
+                ) : null}
               </div>
             </div>
           ))}
@@ -253,13 +265,17 @@ function TestimonialSlider() {
         <button
           onClick={next}
           aria-label="Next reviews"
-          className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border/60 bg-background/50 text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground md:inline-flex"
+          className={`hidden h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border/60 bg-background/50 text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground ${desktopArrows}`}
         >
           <ArrowRight className="h-4 w-4" />
         </button>
       </div>
 
-      <div className="mt-5 flex items-center justify-center gap-4 md:mt-6">
+      <div
+        className={`mt-5 items-center justify-center gap-4 md:mt-6 ${
+          total > 1 ? "flex" : "hidden"
+        } ${total > 3 ? "" : "md:hidden"}`}
+      >
         <button
           onClick={prev}
           aria-label="Previous reviews"
@@ -801,13 +817,7 @@ function HomePage() {
       </section>
 
       {/* TESTIMONIALS */}
-      <section className="px-2 sm:px-6 lg:px-8 py-20">
-        <SectionHeader
-          eyebrow="Wall of love"
-          title="Clients who scaled with me"
-        />
-        <TestimonialSlider />
-      </section>
+      <TestimonialsSection />
 
       {/* TRUST */}
       <section className="px-2 sm:px-6 lg:px-8 py-16">

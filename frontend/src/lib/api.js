@@ -26,3 +26,28 @@ export async function submitAudit(payload) {
   return data;
 }
 
+export async function submitReview(payload) {
+  const { data } = await api.post("/reviews", payload);
+  return data;
+}
+
+export async function getReviews() {
+  const { data } = await api.get("/reviews");
+  return data.data;
+}
+
+const withToken = (token) => ({ headers: { Authorization: `Bearer ${token}` } });
+
+export async function getReviewForApproval(id, token) {
+  const { data } = await api.get(`/reviews/${encodeURIComponent(id)}`, withToken(token));
+  return data.data;
+}
+
+export async function setReviewStatus(id, token, status) {
+  const { data } = await api.post(
+    `/reviews/${encodeURIComponent(id)}/status`,
+    { status },
+    withToken(token)
+  );
+  return data.data;
+}

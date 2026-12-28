@@ -13,6 +13,8 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as CaseStudiesRouteImport } from './routes/case-studies'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as ReviewRouteImport } from './routes/review'
+import { Route as ReviewApprovalRouteImport } from './routes/review-approval'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as ThankYouRouteImport } from './routes/thank-you'
 
@@ -36,6 +38,16 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ReviewRoute = ReviewRouteImport.update({
+  id: '/review',
+  path: '/review',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReviewApprovalRoute = ReviewApprovalRouteImport.update({
+  id: '/review-approval',
+  path: '/review-approval',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesRoute = ServicesRouteImport.update({
   id: '/services',
   path: '/services',
@@ -52,6 +64,8 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/case-studies': typeof CaseStudiesRoute
   '/contact': typeof ContactRoute
+  '/review': typeof ReviewRoute
+  '/review-approval': typeof ReviewApprovalRoute
   '/services': typeof ServicesRoute
   '/thank-you': typeof ThankYouRoute
 }
@@ -60,6 +74,8 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/case-studies': typeof CaseStudiesRoute
   '/contact': typeof ContactRoute
+  '/review': typeof ReviewRoute
+  '/review-approval': typeof ReviewApprovalRoute
   '/services': typeof ServicesRoute
   '/thank-you': typeof ThankYouRoute
 }
@@ -69,21 +85,40 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/case-studies': typeof CaseStudiesRoute
   '/contact': typeof ContactRoute
+  '/review': typeof ReviewRoute
+  '/review-approval': typeof ReviewApprovalRoute
   '/services': typeof ServicesRoute
   '/thank-you': typeof ThankYouRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/about' | '/case-studies' | '/contact' | '/services' | '/thank-you'
+    | '/'
+    | '/about'
+    | '/case-studies'
+    | '/contact'
+    | '/review'
+    | '/review-approval'
+    | '/services'
+    | '/thank-you'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/case-studies' | '/contact' | '/services' | '/thank-you'
+  to:
+    | '/'
+    | '/about'
+    | '/case-studies'
+    | '/contact'
+    | '/review'
+    | '/review-approval'
+    | '/services'
+    | '/thank-you'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/case-studies'
     | '/contact'
+    | '/review'
+    | '/review-approval'
     | '/services'
     | '/thank-you'
   fileRoutesById: FileRoutesById
@@ -93,6 +128,8 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   CaseStudiesRoute: typeof CaseStudiesRoute
   ContactRoute: typeof ContactRoute
+  ReviewRoute: typeof ReviewRoute
+  ReviewApprovalRoute: typeof ReviewApprovalRoute
   ServicesRoute: typeof ServicesRoute
   ThankYouRoute: typeof ThankYouRoute
 }
@@ -127,6 +164,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/review': {
+      id: '/review'
+      path: '/review'
+      fullPath: '/review'
+      preLoaderRoute: typeof ReviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/review-approval': {
+      id: '/review-approval'
+      path: '/review-approval'
+      fullPath: '/review-approval'
+      preLoaderRoute: typeof ReviewApprovalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services': {
       id: '/services'
       path: '/services'
@@ -149,6 +200,8 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   CaseStudiesRoute: CaseStudiesRoute,
   ContactRoute: ContactRoute,
+  ReviewRoute: ReviewRoute,
+  ReviewApprovalRoute: ReviewApprovalRoute,
   ServicesRoute: ServicesRoute,
   ThankYouRoute: ThankYouRoute,
 }

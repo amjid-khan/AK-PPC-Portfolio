@@ -4,10 +4,18 @@ import dotenv from "dotenv";
 import connectDB from "./lib/db.js";
 import { POST as auditPOST } from "./app/api/audit/route.js";
 import { POST as contactPOST } from "./app/api/contact/route.js";
+import {
+  GET as reviewsGET,
+  POST as reviewsPOST,
+  GET_ONE as reviewGET,
+  SET_STATUS as reviewSetStatus,
+} from "./app/api/reviews/route.js";
 
 dotenv.config({ override: true });
 
 const app = express();
+// Vercel sits in front of the app, so the visitor's IP comes from its proxy header.
+app.set("trust proxy", 1);
 const DEFAULT_PORT = Number(process.env.PORT) || 5000;
 const allowedOrigins = [
   "https://amjidads.vercel.app",
@@ -77,6 +85,25 @@ app.post("/api/contact", async (req, res) => {
     res.status(500).json({ success: false, message: error.message });
   }
 });
+
+const handleReview = (handler) => async (req, res) => {
+  try {
+    const result = await handler({
+      json: async () => req.body,
+      ip: req.ip,
+      id: req.params.id,
+      token: req.get("Authorization")?.replace(/^Bearer /, ""),
+    });
+    res.status(result.status).json(await result.json());
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+app.get("/api/reviews", handleReview(reviewsGET));
+app.post("/api/reviews", handleReview(reviewsPOST));
+app.get("/api/reviews/:id", handleReview(reviewGET));
+app.post("/api/reviews/:id/status", handleReview(reviewSetStatus));
 
 // Health check route
 app.get("/health", (req, res) => {
