@@ -45,6 +45,10 @@ export function getReviews() {
   return reviewsRequest;
 }
 
+// Responds with 404 when the reviewer's email has no public photo.
+export const reviewAvatarUrl = (id) =>
+  `${baseURL}/reviews/${encodeURIComponent(id)}/avatar`;
+
 const withToken = (token) => ({ headers: { Authorization: `Bearer ${token}` } });
 
 export async function getReviewForApproval(id, token) {

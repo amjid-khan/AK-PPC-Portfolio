@@ -4,7 +4,7 @@ const ReviewSchema = new mongoose.Schema(
   {
     name: { type: String, required: true, trim: true, maxlength: 80 },
     business: { type: String, required: true, trim: true, maxlength: 80 },
-    // Used only to verify the client. Never returned by the public API.
+    // Used to verify the client and look up their photo. Never returned by the public API.
     email: {
       type: String,
       required: true,
@@ -21,7 +21,6 @@ const ReviewSchema = new mongoose.Schema(
       validate: { validator: Number.isInteger, message: "Rating must be a whole number." },
     },
     review: { type: String, required: true, trim: true, minlength: 20, maxlength: 600 },
-    result: { type: String, trim: true, maxlength: 40 },
     status: {
       type: String,
       enum: ["pending", "approved", "rejected"],

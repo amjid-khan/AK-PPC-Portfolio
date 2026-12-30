@@ -93,7 +93,6 @@ function ReviewApprovalPage() {
               <p className="font-semibold text-foreground">{review.name}</p>
               <p>{review.business}</p>
               <p>{review.email}</p>
-              {review.result ? <p className="mt-2">Result: {review.result}</p> : null}
             </div>
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
               <button

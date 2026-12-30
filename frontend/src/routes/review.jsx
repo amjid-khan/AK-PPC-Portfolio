@@ -37,7 +37,6 @@ function ReviewPage() {
         email: text("email"),
         rating,
         review: text("review"),
-        result: text("result"),
         website: text("website"),
       });
       setSent(true);
@@ -83,8 +82,9 @@ function ReviewPage() {
               How was working with me?
             </h1>
             <p className="mt-4 text-muted-foreground">
-              Your name, business and review may be shown on this site. Your
-              email stays private.
+              Your name, business and review may be shown on this site, along
+              with your Gravatar photo if your email has one. Your email stays
+              private.
             </p>
 
             <form
@@ -126,8 +126,7 @@ function ReviewPage() {
 
               <Field label="Name" name="name" maxLength={80} autoComplete="name" required />
               <Field label="Business" name="business" maxLength={80} autoComplete="organization" required />
-              <Field label="Email (private)" name="email" type="email" maxLength={254} autoComplete="email" required />
-              <Field label="Main result (optional)" name="result" maxLength={40} placeholder="e.g. CPL down 30%" />
+              <Field label="Email (private)" name="email" type="email" maxLength={254} autoComplete="email" className="sm:col-span-2" required />
 
               <div className="sm:col-span-2">
                 <label htmlFor="review" className={labelClass}>
@@ -173,9 +172,9 @@ function ReviewPage() {
   );
 }
 
-function Field({ label, name, ...props }) {
+function Field({ label, name, className, ...props }) {
   return (
-    <div>
+    <div className={className}>
       <label htmlFor={name} className={labelClass}>
         {label}
       </label>

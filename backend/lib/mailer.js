@@ -86,7 +86,6 @@ export async function sendReviewNotification({ review, token }) {
         ${escapeHtml(review.email)}</p>
         <p>Rating: ${review.rating}/5</p>
         <p>${escapeHtml(review.review)}</p>
-        ${review.result ? `<p>Result: ${escapeHtml(review.result)}</p>` : ""}
         <p><a href="${link}">Approve or reject this review</a></p>
         <p>Keep this email private. Anyone with the link can approve or reject the review.</p>
       `,

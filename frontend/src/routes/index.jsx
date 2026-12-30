@@ -23,7 +23,7 @@ import { SectionHeader } from "@/components/site/SectionHeader";
 import { CTASection } from "@/components/site/CTASection";
 import { FAQ } from "@/components/site/FAQ";
 import { StarRating, reviewCountLabel } from "@/components/site/StarRating";
-import { getReviews } from "@/lib/api";
+import { getReviews, reviewAvatarUrl } from "@/lib/api";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -204,6 +204,26 @@ function TestimonialsSection() {
   );
 }
 
+// Initials stay visible until the photo loads, and for reviewers without one.
+function ReviewerAvatar({ id, name }) {
+  const [loaded, setLoaded] = React.useState(false);
+
+  return (
+    <span
+      aria-hidden="true"
+      className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary/15 text-xs font-semibold text-primary-glow"
+    >
+      {initials(name)}
+      <img
+        src={reviewAvatarUrl(id)}
+        alt=""
+        onLoad={() => setLoaded(true)}
+        className={`absolute inset-0 h-full w-full object-cover ${loaded ? "" : "opacity-0"}`}
+      />
+    </span>
+  );
+}
+
 function TestimonialSlider({ testimonials }) {
   const [current, setCurrent] = React.useState(0);
   const total = testimonials.length;
@@ -242,25 +262,10 @@ function TestimonialSlider({ testimonials }) {
                 i > 0 ? "hidden md:flex" : ""
               }`}
             >
-              <div className="flex items-center justify-between gap-3">
-                <StarRating rating={t.rating} />
-                <time dateTime={t.createdAt} className="text-xs text-muted-foreground">
-                  {reviewDate(t.createdAt)}
-                </time>
-              </div>
-
-              <p className="mt-4 flex-1 break-words text-sm leading-relaxed text-foreground/80">
-                {t.review}
-              </p>
-
-              <div className="mt-5 flex min-h-14 items-center justify-between gap-3 border-t border-border/40 pt-4">
-                <div className="flex min-w-0 items-center gap-3">
-                  <span
-                    aria-hidden="true"
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/15 text-xs font-semibold text-primary-glow"
-                  >
-                    {initials(t.name)}
-                  </span>
+              {/* The stars drop below the name when the card is too narrow for both. */}
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex min-w-0 flex-1 basis-32 items-center gap-3">
+                  <ReviewerAvatar id={t._id} name={t.name} />
                   <div className="min-w-0">
                     <div className="truncate text-sm font-semibold">{t.name}</div>
                     <div className="truncate text-xs text-muted-foreground">
@@ -268,13 +273,17 @@ function TestimonialSlider({ testimonials }) {
                     </div>
                   </div>
                 </div>
-                {t.result ? (
-                  <div className="max-w-[50%] shrink-0 break-words text-right text-xs">
-                    <div className="text-muted-foreground">Result</div>
-                    <div className="font-semibold">{t.result}</div>
-                  </div>
-                ) : null}
+                <div className="flex shrink-0 flex-col items-end gap-1">
+                  <StarRating rating={t.rating} />
+                  <time dateTime={t.createdAt} className="text-xs text-muted-foreground">
+                    {reviewDate(t.createdAt)}
+                  </time>
+                </div>
               </div>
+
+              <p className="mt-5 flex-1 break-words border-t border-border/40 pt-4 text-sm leading-relaxed text-foreground/80">
+                {t.review}
+              </p>
             </div>
           ))}
         </div>

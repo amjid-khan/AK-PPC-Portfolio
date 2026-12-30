@@ -1,12 +1,14 @@
 import {
   createReview,
   findReviewByToken,
+  getApprovedReviewEmail,
   getApprovedReviews,
   getReviewSummary,
   isRateLimited,
   setReviewStatus,
 } from "../../../controllers/reviewController.js";
 import connectDB from "../../../lib/db.js";
+import { fetchGravatar } from "../../../lib/gravatar.js";
 import { sendReviewNotification } from "../../../lib/mailer.js";
 
 const fail = (status, message) =>
@@ -28,6 +30,25 @@ export async function GET() {
     return Response.json({ success: true, data, summary });
   } catch (error) {
     return serverError("Loading reviews", error);
+  }
+}
+
+// Public: the photo of an approved reviewer, or 404 when they have none.
+export async function GET_AVATAR(req) {
+  try {
+    await connectDB();
+    const email = await getApprovedReviewEmail(req.id);
+    const avatar = email && (await fetchGravatar(email));
+    if (!avatar) return fail(404, "No photo for this review.");
+    return new Response(avatar.body, {
+      headers: {
+        "Content-Type": avatar.type,
+        "Cache-Control": "public, max-age=86400",
+        "X-Content-Type-Options": "nosniff",
+      },
+    });
+  } catch (error) {
+    return serverError("Loading review photo", error);
   }
 }
 

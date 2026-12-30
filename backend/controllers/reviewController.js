@@ -2,7 +2,7 @@ import crypto from "node:crypto";
 import mongoose from "mongoose";
 import Review from "../models/Review.js";
 
-const PUBLIC_FIELDS = "name business rating review result createdAt";
+const PUBLIC_FIELDS = "name business rating review createdAt";
 const MAX_PUBLIC_REVIEWS = 30;
 const MAX_REVIEWS_PER_HOUR = 3;
 
@@ -26,7 +26,6 @@ export const createReview = async (data, ip) => {
     email: data.email,
     rating: data.rating,
     review: data.review,
-    result: data.result,
     tokenHash: sha256(token),
     ipHash: sha256(ip),
   });
@@ -39,6 +38,14 @@ export const getApprovedReviews = () =>
     .limit(MAX_PUBLIC_REVIEWS)
     .select(PUBLIC_FIELDS)
     .lean();
+
+export const getApprovedReviewEmail = async (id) => {
+  if (!mongoose.isObjectIdOrHexString(id)) return null;
+  const review = await Review.findOne({ _id: id, status: "approved" })
+    .select("email")
+    .lean();
+  return review?.email ?? null;
+};
 
 // Covers every approved review, not just the ones the list above returns.
 export const getReviewSummary = async () => {

@@ -8,6 +8,7 @@ import {
   GET as reviewsGET,
   POST as reviewsPOST,
   GET_ONE as reviewGET,
+  GET_AVATAR as reviewAvatarGET,
   SET_STATUS as reviewSetStatus,
 } from "./app/api/reviews/route.js";
 
@@ -103,6 +104,13 @@ const handleReview = (handler) => async (req, res) => {
 app.get("/api/reviews", handleReview(reviewsGET));
 app.post("/api/reviews", handleReview(reviewsPOST));
 app.get("/api/reviews/:id", handleReview(reviewGET));
+app.get("/api/reviews/:id/avatar", async (req, res) => {
+  const result = await reviewAvatarGET({ id: req.params.id });
+  res
+    .status(result.status)
+    .set(Object.fromEntries(result.headers))
+    .send(Buffer.from(await result.arrayBuffer()));
+});
 app.post("/api/reviews/:id/status", handleReview(reviewSetStatus));
 
 // Health check route
