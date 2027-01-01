@@ -9,16 +9,14 @@ import {
   Search,
   ShoppingBag,
   Sparkles,
-  Target,
   TrendingUp,
-  Users,
   Youtube,
-  Zap,
 } from "lucide-react";
 import React from "react";
 import heroBg from "@/assets/hero-bg.jpg";
 import roofingImage from "@/assets/roofing.png";
 import { Counter } from "@/components/site/Counter";
+import { ServiceVisual } from "@/components/site/ServiceVisual";
 import { SectionHeader } from "@/components/site/SectionHeader";
 import { CTASection } from "@/components/site/CTASection";
 import { FAQ } from "@/components/site/FAQ";
@@ -50,46 +48,34 @@ export const Route = createFileRoute("/")({
 
 const services = [
   {
-    icon: Search,
+    visual: "search",
     title: "Search Ads",
     desc: "High-intent traffic that converts.",
-    chartLabel: "Search conversions",
-    chartData: [24, 31, 28, 45, 40, 59, 68],
   },
   {
-    icon: ShoppingBag,
+    visual: "shopping",
     title: "Shopping Ads",
     desc: "Profitable scaling for eCommerce.",
-    chartLabel: "Shopping revenue",
-    chartData: [22, 28, 25, 43, 39, 56, 72],
   },
   {
-    icon: Zap,
+    visual: "pmax",
     title: "Performance Max",
     desc: "AI-driven omnichannel growth.",
-    chartLabel: "Cross-channel growth",
-    chartData: [18, 34, 29, 46, 42, 61, 74],
   },
   {
-    icon: Youtube,
+    visual: "youtube",
     title: "YouTube Ads",
     desc: "Brand + direct response at scale.",
-    chartLabel: "Video engagement",
-    chartData: [20, 27, 39, 34, 51, 57, 71],
   },
   {
-    icon: Target,
+    visual: "remarketing",
     title: "Remarketing",
     desc: "Re-engage and recover lost revenue.",
-    chartLabel: "Returning customers",
-    chartData: [26, 33, 30, 48, 44, 62, 73],
   },
   {
-    icon: Users,
+    visual: "leads",
     title: "Lead Generation",
     desc: "Quality leads, not vanity clicks.",
-    chartLabel: "Qualified leads",
-    chartData: [19, 29, 26, 43, 49, 58, 76],
   },
 ];
 
@@ -546,174 +532,25 @@ function HomePage() {
         />
 
         <div className="mt-10 mx-auto max-w-7xl grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((s, index) => {
-            const chartPoints = s.chartData
-              .map((value, pointIndex) => {
-                const x = 8 + (pointIndex * 304) / (s.chartData.length - 1);
-                const y = 88 - value;
-                return `${x},${y}`;
-              })
-              .join(" ");
-            const chartArea = `8,96 ${chartPoints} 312,96`;
-
-            return (
-            <div
+          {services.map((s) => (
+            <Link
               key={s.title}
-              className="service-card rounded-2xl border border-border/60 bg-background/70 p-3 shadow-sm"
+              to="/services"
+              hash={s.title.toLowerCase().replaceAll(" ", "-")}
+              className="service-card group rounded-2xl border border-border/60 bg-background/70 p-3 transition-colors duration-300 hover:border-primary/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
-              <div className="h-full">
-                <div className="flex items-start gap-3">
-                  <div className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary-glow">
-                    <s.icon className="h-4 w-4 text-primary-glow" />
-                  </div>
-                  <div className="min-w-0">
-                    <h3 className="text-base font-semibold tracking-tight">
-                      {s.title}
-                    </h3>
-                    <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                      {s.desc}
-                    </p>
-                  </div>
+              <ServiceVisual type={s.visual} />
+              <div className="flex items-center justify-between gap-4 px-2 pb-2 pt-4">
+                <div>
+                  <h3 className="text-lg font-semibold tracking-tight">
+                    {s.title}
+                  </h3>
+                  <p className="mt-1 text-sm text-muted-foreground">{s.desc}</p>
                 </div>
-
-                <div className="service-chart-panel mt-3 overflow-hidden rounded-xl border border-border/50 bg-gradient-to-br from-background/80 via-muted/40 to-primary/[0.06] p-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <div>
-                      <p className="text-xs font-semibold tracking-wide">
-                        {s.chartLabel}
-                      </p>
-                      <p className="text-[9px] text-muted-foreground">
-                        Illustrative weekly trend
-                      </p>
-                    </div>
-                    <span className="rounded-full border border-primary/20 bg-primary/10 px-2 py-0.5 text-[9px] font-medium text-primary-glow">
-                      Sample
-                    </span>
-                  </div>
-
-                  <svg
-                    className="mt-2 h-16 w-full overflow-visible"
-                    viewBox="0 0 320 100"
-                    preserveAspectRatio="none"
-                    role="img"
-                    aria-label={`Illustrative ${s.chartLabel.toLowerCase()} trend across seven weeks`}
-                  >
-                    <defs>
-                      <linearGradient
-                        id={`service-chart-fill-${index}`}
-                        x1="0"
-                        x2="0"
-                        y1="0"
-                        y2="1"
-                      >
-                        <stop
-                          offset="0%"
-                          stopColor="var(--color-primary)"
-                          stopOpacity="0.34"
-                        />
-                        <stop
-                          offset="100%"
-                          stopColor="var(--color-primary)"
-                          stopOpacity="0.01"
-                        />
-                      </linearGradient>
-                      <linearGradient
-                        id={`service-chart-line-${index}`}
-                        x1="0"
-                        x2="1"
-                        y1="0"
-                        y2="0"
-                      >
-                        <stop offset="0%" stopColor="var(--color-primary)" />
-                        <stop offset="100%" stopColor="var(--color-primary-glow)" />
-                      </linearGradient>
-                    </defs>
-                    {[20, 50, 80].map((y) => (
-                      <line
-                        key={y}
-                        x1="8"
-                        x2="312"
-                        y1={y}
-                        y2={y}
-                        stroke="currentColor"
-                        strokeOpacity="0.12"
-                        strokeDasharray="3 5"
-                      />
-                    ))}
-                    <polygon
-                      points={chartArea}
-                      fill={`url(#service-chart-fill-${index})`}
-                    />
-                    <polyline
-                      points={chartPoints}
-                      fill="none"
-                      stroke="var(--color-primary-glow)"
-                      strokeOpacity="0.2"
-                      strokeWidth="8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      vectorEffect="non-scaling-stroke"
-                    />
-                    <polyline
-                      points={chartPoints}
-                      fill="none"
-                      stroke={`url(#service-chart-line-${index})`}
-                      strokeWidth="3.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      vectorEffect="non-scaling-stroke"
-                    />
-                    {chartPoints.split(" ").slice(0, -1).map((point) => {
-                      const [cx, cy] = point.split(",");
-                      return (
-                        <circle
-                          key={point}
-                          cx={cx}
-                          cy={cy}
-                          r="2.5"
-                          fill="var(--color-primary-glow)"
-                          stroke="var(--color-background)"
-                          strokeWidth="1.5"
-                          opacity="0.8"
-                          vectorEffect="non-scaling-stroke"
-                        />
-                      );
-                    })}
-                    {chartPoints.split(" ").slice(-1).map((point) => {
-                      const [cx, cy] = point.split(",");
-                      return (
-                        <g key={point}>
-                          <circle
-                            cx={cx}
-                            cy={cy}
-                            r="8"
-                            fill="var(--color-primary-glow)"
-                            opacity="0.2"
-                          />
-                          <circle
-                            cx={cx}
-                            cy={cy}
-                            r="4.5"
-                            fill="var(--color-primary-glow)"
-                            stroke="var(--color-background)"
-                            strokeWidth="2"
-                            vectorEffect="non-scaling-stroke"
-                          />
-                        </g>
-                      );
-                    })}
-                  </svg>
-                  <div className="flex justify-between text-[9px] text-muted-foreground">
-                    <span>Week 1</span>
-                    <span>Week 3</span>
-                    <span>Week 5</span>
-                    <span>Week 7</span>
-                  </div>
-                </div>
+                <ArrowRight className="h-5 w-5 shrink-0 text-primary transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transform-none" />
               </div>
-            </div>
-            );
-          })}
+            </Link>
+          ))}
         </div>
       </section>
 

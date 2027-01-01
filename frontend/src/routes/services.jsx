@@ -150,7 +150,8 @@ function ServicesPage() {
           {services.map((s, i) => (
             <div
               key={s.name}
-              className="service-card grid items-start gap-7 rounded-3xl border border-border/60 bg-gradient-to-br from-background/80 via-background/50 to-primary/[0.04] p-5 shadow-sm backdrop-blur-sm sm:p-7 md:grid-cols-2 md:gap-10 md:p-9"
+              id={s.name.toLowerCase().replaceAll(" ", "-")}
+              className="service-card scroll-mt-32 grid items-start gap-7 rounded-3xl border border-border/60 bg-gradient-to-br from-background/80 via-background/50 to-primary/[0.04] p-5 shadow-sm backdrop-blur-sm sm:p-7 md:grid-cols-2 md:gap-10 md:p-9"
             >
               {/* LEFT */}
               <div className={i % 2 === 1 ? "md:order-2" : ""}>

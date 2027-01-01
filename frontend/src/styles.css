@@ -319,10 +319,6 @@
     box-shadow: 0 0 0 1px oklch(0.52 0.16 295 / 0.08);
   }
 
-  .dark .service-chart-panel {
-    border-color: oklch(0.43 0.12 295 / 0.48);
-  }
-
   .dark .ad-main-card {
     background-color: oklch(0.18 0.04 280 / 0.98);
     border-color: oklch(0.55 0.16 295 / 0.45);
