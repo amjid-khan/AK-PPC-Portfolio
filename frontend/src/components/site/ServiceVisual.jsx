@@ -195,12 +195,12 @@ const visuals = {
 };
 
 /** Decorative sketch of what each campaign type looks like to a customer. */
-export function ServiceVisual({ type }) {
+export function ServiceVisual({ type, className = "h-44" }) {
   const Visual = visuals[type];
   return (
     <div
       aria-hidden="true"
-      className="flex h-44 items-center justify-center overflow-hidden rounded-xl bg-primary/[0.07] px-4"
+      className={`flex items-center justify-center overflow-hidden rounded-xl bg-primary/[0.07] px-4 ${className}`}
     >
       <Visual />
     </div>
